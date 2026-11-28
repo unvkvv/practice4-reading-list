@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Практическая работа 4 — список для чтения с localStorage и sessionStorage">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Список для чтения — Практическая работа 4</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Моя библиотека</div>
+      <span class="topbar-note">Практическая работа № 4</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="pageTitle">
+        <div>
+          <span class="eyebrow">Клиентские скрипты · Модуль 4</span>
+          <h1 id="pageTitle">Список для чтения</h1>
+          <p class="lead">Сохраняй книги, отмечай прочитанное и возвращайся к списку после обновления страницы.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="book book-a"></span><span class="book book-b"></span><span class="book book-c"></span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Статистика списка">
+        <div class="stat"><span class="stat-label">Всего книг</span><strong id="totalCount">0</strong></div>
+        <div class="stat"><span class="stat-label">К прочтению</span><strong id="todoCount">0</strong></div>
+        <div class="stat"><span class="stat-label">Прочитано</span><strong id="doneCount">0</strong></div>
+      </section>
+
+      <div id="storageWarning" class="notice notice-warning" role="alert" hidden></div>
+      <div id="actionMessage" class="notice notice-info" role="status" aria-live="polite" hidden></div>
+
+      <div class="workspace">
+        <section class="panel add-panel" aria-labelledby="addHeading">
+          <div class="section-heading">
+            <span class="step-mark">01</span>
+            <div><h2 id="addHeading">Добавить книгу</h2><p>Начни с названия — черновик сохранится в этой вкладке.</p></div>
+          </div>
+          <form id="bookForm" novalidate>
+            <label for="bookTitle">Название книги</label>
+            <input id="bookTitle" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Например, Мастер и Маргарита" aria-describedby="formError" required>
+            <p id="formError" class="form-error" role="alert" aria-live="polite"></p>
+            <button type="submit" class="primary-button"><span aria-hidden="true">＋</span> Добавить в список</button>
+          </form>
+          <div class="hint"><span class="hint-bullet" aria-hidden="true">●</span><div>Новые книги получают статус «К прочтению». Статус можно изменить в списке справа.</div></div>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="listHeading">
+          <div class="section-heading list-heading">
+            <span class="step-mark">02</span>
+            <div><h2 id="listHeading">Мои книги</h2><p>Выбери фильтр или управляй каждой записью.</p></div>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Фильтр книг">
+            <button type="button" class="filter-button" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter-button" data-filter="todo" aria-pressed="false">К прочтению</button>
+            <button type="button" class="filter-button" data-filter="done" aria-pressed="false">Прочитано</button>
+          </div>
+          <div id="booksList" class="books-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>Новикова У. А. · БПИ-23-РП-2 · HTML / CSS / Vanilla JavaScript</footer>
+  </div>
+</body>
+</html>
